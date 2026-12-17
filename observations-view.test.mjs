@@ -30,3 +30,19 @@ test('published data renders observed values and non-tested activation honestly'
  assert.equal(cells(run,'a')[1],'0 → 1 → 2 → 3');assert.match(cells(run,'b')[3],/Non testé/);
  assert.match(cells(run,'c')[3],/Entrée : \+1 ; Espace : \+1/);
 });
+test('English fallback and browser share all ten original runs',async()=>{
+ const {cellsEN,metaEN,rowsHTML}=await import('./observations-view.js');
+ const data=JSON.parse(await readFile(new URL('observations.json',import.meta.url)));
+ const sorted=orderedRuns(data);
+ assert.ok(sorted.length>=10);
+ assert.ok(staticHTML(data,true).includes(rowsHTML(sorted[0].run,true)));
+ for(const {run} of sorted) {
+  assert.ok(metaEN(run).includes(run.date));
+  for (const key of ['a','b','c']) {
+   const fr=cells(run,key),en=cellsEN(run,key);
+   assert.equal(fr[0],en[0]);
+   assert.equal(fr[2]==='Atteinte par Tab',en[2]==='Reached');
+   if (!fr[4].startsWith('Non testé')) assert.equal(fr[4],en[4]);
+  }
+ }
+});

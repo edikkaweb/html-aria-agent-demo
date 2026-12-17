@@ -1,8 +1,32 @@
 # HTML, ARIA et agents : même apparence, trois réalités
 
-[Essayer en français](https://edikkaweb.github.io/html-aria-agent-demo/) · [English guide](https://edikkaweb.github.io/html-aria-agent-demo/index-en.html)
+**Atelier interactif sur Edikka** · [Tester mon clavier](https://www.edikka.com/bibliotheque/boutons-html-aria#experiment) · [Test my keyboard](https://www.edikka.com/en/library/html-aria-buttons#experiment)
 
-![Aperçu de la démonstration Edikka](docs/preview.jpg)
+**Sources et preuves reproductibles** · [Dossier FR](https://edikkaweb.github.io/html-aria-agent-demo/) · [Evidence EN](https://edikkaweb.github.io/html-aria-agent-demo/index-en.html)
+
+Sur le bouton avec `tabindex="-1"`, le clic et Entrée ciblée ajoutent un article. Deux Tab puis Entrée activent « Vider le panier ». [Rejouer le cas](https://www.edikka.com/bibliotheque/boutons-html-aria#basket) · [Replay the counterexample](https://www.edikka.com/en/library/html-aria-buttons#basket).
+
+[27 observations · 17 décembre 2026](replay-2026-12-17.json) · [Changes](CHANGELOG.md) · [Citation](CITATION.cff)
+
+### Rejouer les neuf essais du panier · Replay the nine cart trials
+
+Avec Node.js 22 ou supérieur, depuis une copie du dépôt. Le navigateur et le serveur ne contactent que la boucle locale pendant les essais. L’installation initiale nécessite le réseau.
+
+With Node.js 22 or later, from a local checkout. Installation needs a connection. The replay uses a loopback server and leaves the archive unchanged.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium firefox webkit
+npm run test:focus
+BROWSER=firefox npm run test:focus
+BROWSER=webkit npm run test:focus
+```
+
+Chaque essai commence avec un panier vide. Le rapport affiche les deux arrêts de Tab avant Entrée, le compte final et la comparaison avec le relevé du 8 octobre. Sur macOS, WebKit utilise Option + Tab. Un écart donne un code de sortie non nul. Cette vérification ne relance ni Lighthouse ni MCP.
+
+Each trial starts with an empty cart. The report shows the two stops before Enter, the final count and the comparison with the 8 October record. On macOS, WebKit uses Option + Tab. A mismatch returns a non-zero exit code. This check does not repeat Lighthouse or MCP.
+
+### Expérience originale
 
 Une démonstration de [Bertrand Morel — Edikka](https://www.edikka.com/agence/bertrand-morel).
 
@@ -73,7 +97,7 @@ npm run test:observations
 BROWSER=chromium CHANNEL=chrome npm run test:presentation
 ```
 
-`index.template.html` est la source éditoriale ; `index.html` est généré par `render-observations.mjs` depuis `observations.json`. Ne pas recopier les observations à la main. Le même modèle `observations-view.js` alimente le HTML statique et l’historique amélioré par `results.js`. La sélection est déterministe : date UTC décroissante, puis dernière position dans le fichier en cas d’égalité, **sans filtrer les échecs**. Une archive invalide arrête le build au lieu d’effacer une preuve. `build:check` vérifie les octets des dérivés sans écrire.
+Les sources éditoriales `index.template.html` et `index-en.template.html` produisent les deux pages via `render-observations.mjs` depuis `observations.json`. Ne pas recopier les observations à la main. Le même modèle `observations-view.js` alimente le HTML statique et l’historique amélioré par `results.js`. La sélection est déterministe : date UTC décroissante, puis dernière position dans le fichier en cas d’égalité, **sans filtrer les échecs**. Une archive invalide arrête le build au lieu d’effacer une preuve. `build:check` vérifie les octets des dérivés sans écrire.
 
 Sans JavaScript ou si l’historique ne peut pas être chargé, le tableau, la date, la configuration et le statut générés restent visibles. Une panne de chargement n’est ni un échec du comportement testé ni un test non réalisé. Les variantes absentes et activations non effectuées sont explicitement signalées. Aucun nouvel essai n’est lancé à la consultation.
 
@@ -85,7 +109,7 @@ Sans JavaScript ou si l’historique ne peut pas être chargé, le tableau, la d
 ## Organisation et réutilisation
 
 - Expérience inchangée : `a.html`, `b.html`, `c.html`, `styles.css`, `experiment.js`.
-- Présentation : `index.template.html`, `observations-view.js`, `results.js`, `presentation.css` ; dérivés `index.html` et `presentation-manifest.json`.
+- Présentation : `index.template.html`, `index-en.template.html`, `observations-view.js`, `results.js`, `presentation.css` ; dérivés `index.html`, `index-en.html` et `presentation-manifest.json`.
 - Reproduction : `serve.mjs`, `verify.mjs`, `render-observations.mjs`, `observations-view.test.mjs`, `verify-presentation.mjs`, `package.json` et lockfile.
 - Documentation : `README.md`, `TESTING.md`, `LICENSE`. Preuves comportementales : `observations.json`.
 

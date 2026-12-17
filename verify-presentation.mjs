@@ -67,7 +67,7 @@ try {
    await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.href),'https://github.com/edikkaweb/html-aria-agent-demo/blob/main/TESTING.md');
   } else assert.equal(await page.locator('#run').isEnabled(),false);
   for(const href of ['observations.json','https://github.com/edikkaweb/html-aria-agent-demo/blob/main/TESTING.md','https://github.com/edikkaweb/html-aria-agent-demo/blob/main/README.md','https://www.edikka.com/bibliotheque#instrument-professional-website-accessibility-foundation']) assert(await page.locator(`a[href="${href}"]`).count()>0,href);
-  if(mode==='no-js') assert(await page.locator('noscript').isVisible());
+  if(mode==='no-js') assert(await page.locator('#history-help').isVisible());
   assert.deepEqual(errors,[]);
   await page.screenshot({path:fileURLToPath(new URL(`preview-${engine}-${width}-${mode}.png`,root)),fullPage:true});
   receipt.scenarios.push({width,mode,passed:true});await context.close();

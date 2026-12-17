@@ -1,6 +1,57 @@
-/* Presentation only: experiment styles and intentional defects stay unchanged. */
-#run { width: 100%; max-width: 100%; }
-#run-meta { overflow-wrap: anywhere; }
-#history-status { border-left: 2px solid #526022; padding-left: 12px; }
-#observed td { white-space: normal; }
-.instrument-context { margin-top: 28px; max-width: 78ch; }
+/* This file is only for the evidence pack. The dated fixtures use styles.css. */
+:root{color-scheme:light;--ink:#0c202a;--line:#c3ceca;--green:#415927;--paper:#f5f5f1;color:var(--ink);background:var(--paper);font:100%/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+.wrap{width:min(90%,70rem);margin-inline:auto}
+a{color:var(--green);font-weight:600;text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #2746a2;outline-offset:4px}
+.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{display:block;width:fit-content;margin:1rem}
+header{background:white}
+.bar,nav,.links{display:flex;align-items:center;gap:.7rem 1.5rem;flex-wrap:wrap}
+.bar{justify-content:space-between;padding-block:1.35rem}
+.bar svg{display:block;color:var(--ink);width:clamp(6.6rem,13vw,9rem);height:auto}
+.bar a, .links a{display:inline-flex;align-items:center;min-height:44px}
+.lead{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:center;padding-block:clamp(3rem,7vw,6.2rem)}
+h1,h2,h3{font-weight:520;letter-spacing:-.043em;text-wrap:balance;line-height:1.09}
+h1{font-size:clamp(2.4rem,4.6vw,4.15rem);margin:1rem 0 1.4rem}
+h2{font-size:clamp(2rem,4vw,3rem);margin:.9rem 0 1.65rem}
+h3{font-size:1.55rem;margin:2.2rem 0 .75rem}
+p{max-width:70ch;font-size:clamp(1rem,1.4vw,1.16rem);text-wrap:pretty}
+p+p{margin-top:1rem}
+.label{color:var(--green);font-size:.84rem;text-transform:uppercase;letter-spacing:.105em;font-weight:700}
+.cta{display:inline-block;margin-top:1.65rem;padding:1rem 1.5rem;background:var(--ink);color:white;text-decoration:none}
+.cta:hover{background:#324d27}
+.figure{padding:clamp(1rem,3vw,2rem);background:white;border:1px solid var(--line);border-top:3px solid var(--green)}
+section{padding-block:clamp(2.5rem,5vw,4.5rem);border-top:1px solid var(--line);scroll-margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1.4rem 0}
+th,td{text-align:start;padding:.85rem .55rem;border-bottom:1px solid var(--line)}
+.figure tbody tr:last-child,.trials tbody tr:last-child{background-color:#e8eddc}
+.trials thead,.table-wrap thead{background:var(--ink);color:white}
+.trials :is(td,th):not(:first-child){text-align:center}
+.trials td{font-size:1.3rem}
+caption{text-align:left;font-weight:650;margin-bottom:.75rem}
+.variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem;margin-top:1.4rem}
+.variants a{background:white;padding:1.05rem;border:1px solid var(--line);text-decoration:none}
+.variants a:hover{border-color:var(--green)}
+.variants code{display:block;color:var(--ink);margin-top:.6rem;font-weight:400}
+.links{margin-top:1.2rem}
+#method a{display:inline-block;margin-top:1.2rem}
+#run{font:inherit;width:100%;max-width:100%;padding:.85rem 2rem .85rem .85rem;border:1px solid #506260;background:white;color:var(--ink);border-radius:0}
+label{display:inline-block;margin:1.4rem 0 .5rem;font-weight:700}
+.table-wrap{overflow:auto;max-width:100%;margin:1.5rem 0}
+.table-wrap table{margin:0;min-width:49rem}
+.fine{font-size:.98rem;color:#364f58;margin-top:1rem;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;font-size:.95em}
+footer{border-top:1px solid var(--line)}
+@media(max-width:54rem){.lead{grid-template-columns:minmax(0,1fr);gap:2.25rem}}
+@media(max-width:39rem){
+ .bar{gap:.4rem;padding-block:1rem}
+ nav{gap:1rem}
+ .trials{table-layout:fixed;font-size:.88rem;line-height:1.36;overflow-wrap:anywhere}
+ .trials th:first-child{width:32%}
+ th,td{padding:.75rem .25rem}
+ .links{display:grid;gap:.4rem}
+}
+@media(prefers-reduced-motion:no-preference){.cta,.variants a{transition:background .22s,border-color .22s}}

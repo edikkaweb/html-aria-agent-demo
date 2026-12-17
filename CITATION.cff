@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software when reusing the HTML and ARIA keyboard experiment."
+title: "HTML and ARIA buttons — Keyboard navigation and activation"
+type: software
+authors:
+  - family-names: Morel
+    given-names: Bertrand
+    affiliation: Edikka
+version: 1.1.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/edikkaweb/html-aria-agent-demo"
+url: "https://edikkaweb.github.io/html-aria-agent-demo/"
+keywords:
+  - accessibility
+  - aria
+  - keyboard
+  - playwright

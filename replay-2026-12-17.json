@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-17",
+  "sourceCommit": "52c16f7072a90335dcf34d8952e57bc653eeb3bb",
+  "playwright": "1.63.0",
+  "version": "1.1.0",
+  "protocol": "replay-focus.mjs",
+  "sha256": {
+    "replay-focus.mjs": "0e36f6236208c15dd29b3684dbe38fa34b20276a636d2136fdf9ef3cbfb9f1f9",
+    "b.html": "06e6f66d168d6b8c83f3dcdf1aa5469e43d64082b91405fe4ec4622b7ef8ee88",
+    "c.html": "91a31069f49e49fe28daf7f700b9c5b37104df715f97cd5b14d2c994dd7842dc",
+    "experiment.js": "c6adc8745f1f354ecf94ba92789983210c38fd05902621551a46d2ab9d29dc6d",
+    "preuves/2026-10-08/controle-v21/results/measurements.json": "6d56a734002d7ee04bf3eb61814b1e5fcaa57ec89d3eee0344fd301d99184e48"
+  },
+  "runs": [
+    {
+      "date": "2026-12-17T18:32:49.360Z",
+      "engine": "chromium",
+      "version": "153.0.8010.12",
+      "platform": "darwin",
+      "tab": "Tab",
+      "rows": [
+        {
+          "variant": "b",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "b",
+          "method": "press",
+          "stops": [],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        },
+        {
+          "variant": "b",
+          "method": "tab",
+          "stops": [
+            "start",
+            "reset"
+          ],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "press",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "tab",
+          "stops": [
+            "start",
+            "command"
+          ],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "press",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "tab",
+          "stops": [
+            "start",
+            "reset"
+          ],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17T18:32:54.932Z",
+      "engine": "firefox",
+      "version": "155.0",
+      "platform": "darwin",
+      "tab": "Tab",
+      "rows": [
+        {
+          "variant": "b",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "b",
+          "method": "press",
+          "stops": [],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        },
+        {
+          "variant": "b",
+          "method": "tab",
+          "stops": [
+            "start",
+            "reset"
+          ],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "press",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "tab",
+          "stops": [
+            "start",
+            "command"
+          ],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "press",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "tab",
+          "stops": [
+            "start",
+            "reset"
+          ],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17T18:32:51.943Z",
+      "engine": "webkit",
+      "version": "26.6",
+      "platform": "darwin",
+      "tab": "Alt+Tab",
+      "rows": [
+        {
+          "variant": "b",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "b",
+          "method": "press",
+          "stops": [],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        },
+        {
+          "variant": "b",
+          "method": "tab",
+          "stops": [
+            "start",
+            "reset"
+          ],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "press",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c",
+          "method": "tab",
+          "stops": [
+            "start",
+            "command"
+          ],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "click",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "press",
+          "stops": [],
+          "observed": "1",
+          "expected": "1",
+          "match": true
+        },
+        {
+          "variant": "c-tabindex-minus-one",
+          "method": "tab",
+          "stops": [
+            "start",
+            "reset"
+          ],
+          "observed": "0",
+          "expected": "0",
+          "match": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,24 @@
 {
   "scope": "Présentation générée uniquement ; ne valide pas les variantes et ne modifie aucun relevé.",
   "method": "SHA-256 des octets ; manifeste exclu de lui-même.",
-  "source": "observations.json",
+  "sources": [
+    "observations.json",
+    "preuves/2026-10-08/controle-v21/results/measurements.json"
+  ],
   "selection": "date UTC décroissante, puis index décroissant, sans filtrage de statut",
   "hashes": {
-    "index.template.html": "4e41ff5239f13029ffabd8960c432e4db9543ed1cb6dc1cdea4d4b0993777759",
-    "index-en.html": "9678e3c75ce42252c741f6aa0e97c4a93c61b950d1bf9e20e8421f5b6d5e372f",
+    "index.template.html": "9af2a94f8eb07837bd708b119cfa455eddd7d99681a8c671cba03a9d133f0bbf",
+    "index-en.template.html": "d87ed77543189a6703321647af81090d60558d3e824b72c7ce7db8f358581656",
+    "index.html": "bb5fc0a46ce493c636c76624266faa0eb7599f38d5980784b8b41079f6af745f",
+    "index-en.html": "13815c665d20f740b2f303930c20d57ec167a23524db4fbfd0fc14c33aced0a5",
     "favicon.svg": "bc888c3cb8bc837f94e98cbe16e8b5d1f53b790c80e204f9bbc8482d7d75c752",
     "observations.json": "a428f26b758f1c1b79578b5bb8c754c52a55f9078ecce2cca045d75e0299609f",
-    "observations-view.js": "10e7f9235792af867c4372ff2e4d2b3e7645165a2c2bb3e1fb4bf7b073e0865e",
-    "results.js": "604d94ca141aa52cb4b4d675a9f760f0b379e6357e59740dc50f13dbcc4278a8",
-    "presentation.css": "a5fb3f6943af1970ca353b6070dcf8f73e5a267d2b8e541f71d8207b16e1f50b",
-    "render-observations.mjs": "74c2098045712b04397e03b4598f679c870f00857891bd33b6368d96adf1c342",
-    "index.html": "635ff4f5e9ebd3ed4d484f7efd91c90023e1ed00d1f81cfe8d75c63a187216d3"
+    "preuves/2026-10-08/controle-v21/results/measurements.json": "6d56a734002d7ee04bf3eb61814b1e5fcaa57ec89d3eee0344fd301d99184e48",
+    "replay-focus.mjs": "0e36f6236208c15dd29b3684dbe38fa34b20276a636d2136fdf9ef3cbfb9f1f9",
+    "replay-2026-12-17.json": "e4897b04d0aadb74a0a877fdc4d2b28e692663bf1aae5788df3a1ad015462a24",
+    "observations-view.js": "d70817dc38926fcde7e608b2fd61b05ef47ce7a6a1b4897c26f2641f6489d015",
+    "results.js": "7743bea29a2999c35d5d6ef83225173c0d01ab518ccf8cd7d7ab1e7cc608d1dd",
+    "presentation.css": "efbd75f373884efc3ba634efc30d2e6dd5ea058278652de0e8cc09fa954dd26e",
+    "render-observations.mjs": "bb9a4d66c7d858867f1333f8953757ab65f51135a4c794483e5c8f9f1ecad9e5"
   }
 }

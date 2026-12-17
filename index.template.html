@@ -3,21 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Une expérience reproductible : comparer un div cliquable, un div avec role=button et un bouton HTML natif. Clavier, instantanés ARIA et limites des observations.">
-  <title>HTML, ARIA et agents — Une expérience Edikka</title>
+  <title>Boutons HTML et ARIA · Preuves et protocole — Edikka</title>
+  <meta name="description" content="Neuf essais sur une boutique fictive montrent pourquoi un clic ou un appui ciblé sur Entrée peut masquer un défaut de navigation au clavier.">
   <link rel="canonical" href="https://edikkaweb.github.io/html-aria-agent-demo/">
   <link rel="alternate" hreflang="fr" href="https://edikkaweb.github.io/html-aria-agent-demo/">
   <link rel="alternate" hreflang="en" href="https://edikkaweb.github.io/html-aria-agent-demo/index-en.html">
   <link rel="alternate" hreflang="x-default" href="https://edikkaweb.github.io/html-aria-agent-demo/">
-  <meta property="og:type" content="website"><meta property="og:title" content="HTML &amp; ARIA — Edikka"><meta property="og:image" content="https://edikkaweb.github.io/assets/html-aria-agent-demo.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="presentation.css">
   <script type="module" src="results.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Aller au contenu</a>
-  <header class="site-header"><div class="header-inner wrap"><a class="wordmark" href="https://www.edikka.com/" aria-label="Edikka — site de l’agence"><svg xmlns="http://www.w3.org/2000/svg" width="150" height="24" aria-hidden="true" focusable="false" viewBox="0 0 882.45 81.97">
+<a class="skip" href="#main">Aller au contenu</a>
+<header><div class="wrap bar">
+  <a href="https://www.edikka.com/" aria-label="Edikka"><svg xmlns="http://www.w3.org/2000/svg" width="150" height="24" aria-hidden="true" focusable="false" viewBox="0 0 882.45 81.97">
 
   <rect fill="currentColor" x="342.95" y=".05" width="9.66" height="81.78" rx=".74" ry=".74"/>
   <path fill="currentColor" d="M528.33.02c.2,0,.37.17.37.37,0,.1-.04.19-.11.26l-35.81,37.62c-.24.26-.25.66-.01.92,12.53,13.89,24.75,27.68,36.66,41.37.31.36.52.65.61.86.07.16-.01.35-.18.42-.04.01-.07.02-.11.02h-10.24c-.46,0-.9-.2-1.21-.54l-37.09-41.98c-.38-.43-.37-1.08.02-1.49L517.02.25c.13-.15.33-.23.53-.23h10.78Z"/>
@@ -25,34 +24,85 @@
   <path fill="currentColor" d="M700.11.1c.2,0,.37.17.37.37,0,.1-.04.19-.11.26l-35.73,37.6c-.24.26-.25.66-.01.92,12.53,13.85,24.75,27.61,36.65,41.28.31.36.52.64.61.85.07.16,0,.35-.17.42-.04.02-.08.02-.12.02h-10.22c-.46.01-.9-.18-1.21-.52l-37.08-41.89c-.38-.43-.37-1.08.02-1.49L688.82.34c.13-.15.33-.23.53-.23h10.76ZM59.59,8.56H9.86c-.3,0-.55.25-.55.55v26.58c0,.3.25.55.55.55h44.95c.3,0,.55.25.55.55h0v7.44c0,.3-.25.55-.55.55H9.87c-.3,0-.55.25-.55.55h0v27.48c0,.3.25.55.55.55h50.22c.3,0,.55.25.55.55h0v7.42c0,.3-.25.55-.55.55H.55c-.3,0-.55-.25-.55-.55h0V.63C0,.33.25.08.55.08h59.04c.3,0,.55.25.55.55h0v7.38c0,.3-.25.55-.55.55h0M164.67.71c0-.34.28-.62.62-.62l32.22.05c22.54.04,40.79,18.02,40.75,40.16v1.54c-.04,22.14-18.34,40.06-40.89,40.02h0l-32.22-.05c-.34,0-.62-.28-.62-.62l.14-80.48ZM174.02,9.16v63.56c0,.33.26.59.59.59h21.99c17.76,0,32.16-14.2,32.16-31.71h0v-1.32c0-17.51-14.4-31.71-32.16-31.71h-21.99c-.33,0-.59.26-.59.59"/>
   <rect fill="currentColor" x="461.45" y=".1" width="9.18" height="81.76" rx=".67" ry=".67"/>
   <path fill="currentColor" d="M840.7.07c1.39,0,2.79.04,4.21.11.3.01.57.19.69.46l36.84,81.11c.03.08,0,.17-.08.21-.02,0-.04.01-.06.01h-9.71c-.14,0-.26-.08-.32-.21-11.59-25.99-21.98-49.25-31.17-69.8-.09-.2-.23-.3-.43-.3s-.35.1-.44.3c-9.29,20.5-19.8,43.71-31.53,69.63-.06.13-.18.21-.32.21l-9.71-.05c-.08,0-.15-.06-.15-.15,0-.02,0-.05.01-.07L835.79.61c.12-.27.39-.44.69-.45,1.42-.06,2.83-.09,4.22-.09"/>
-</svg></a><nav aria-label="Navigation principale"><a href="#variants">L’expérience</a><a href="#method">Le protocole</a><a href="#results">Les observations</a><a href="index-en.html" lang="en" hreflang="en" aria-label="English version">EN</a></nav></div></header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="title"><div class="hero-grid"><div><p class="eyebrow">Expérience ouverte · HTML / ARIA · Démonstration v1.0</p><h1 id="title">Même apparence.<br><span>Trois réalités.</span></h1><p class="intro">Trois façons d’écrire « Ajouter au panier ». Une même action. Que change le choix de l’élément HTML ?</p><div class="actions"><a class="button-link" href="#variants">Explorer les trois variantes <span aria-hidden="true">&nbsp;↘</span></a><a href="#results">Voir les observations</a></div></div><div class="diagram"><p class="eyebrow">Même apparence, trois implémentations HTML</p><div class="diagram-row"><span class="diagram-label">A</span><div><div class="sample-visual">Ajouter au panier</div><small>div + click</small></div></div><div class="diagram-row"><span class="diagram-label">B</span><div><div class="sample-visual">Ajouter au panier</div><small>div + role="button" + click</small></div></div><div class="diagram-row"><span class="diagram-label">C</span><div><div class="sample-visual">Ajouter au panier</div><small>button type="button" + click</small></div></div></div></div></section>
-    <div class="wrap"><p class="notice"><strong>Des défauts volontaires.</strong> Les variantes A et B ne constituent pas des modèles à reproduire. Elles restent incomplètes pour rendre la comparaison observable. Les commandes de cette page de présentation sont accessibles au clavier.</p></div>
-    <section class="section wrap" id="complement-20261008" aria-labelledby="complement-title"><div class="section-head"><div><p class="eyebrow">Nouveau dossier · 8 octobre 2026</p><h2 id="complement-title">Trois clics réussis.<br>Un seul arrêt par Tab.</h2></div><p>Les appels réels de Playwright MCP, six rapports Lighthouse et les échecs des tests clavier sont disponibles dans un dossier distinct. Les mesures du 1er octobre ci-dessous et les trois variantes d’origine sont conservées.</p></div><div class="evidence-links"><a href="preuves/2026-10-08/index.html">Lire les preuves MCP, Lighthouse et clavier</a><a href="preuves/2026-10-08/README.md">Reproduire les nouvelles mesures</a></div><p class="fine">Appels d’outils déterministes, exécutés localement sur les sources figées. Les lecteurs d’écran et les agents autonomes restent non testés.</p></section>
-    <section class="section wrap" id="variants" aria-labelledby="variants-title"><div class="section-head"><div><p class="eyebrow">01 / L’expérience</p><h2 id="variants-title">Le code fait<br>la différence.</h2></div><p>Chaque page repart d’un panier vide. L’environnement, le texte, le style et la fonction d’ajout sont communs. Seuls l’élément de commande et son attribut de rôle changent. Une activation ajoute une unité.</p></div>
-      <div class="variants"><article class="variant"><p class="number">VARIANTE A</p><h3>Un div cliquable</h3><p>Un élément générique, sans rôle déclaré et sans <code>tabindex</code>.</p><pre><code>&lt;div id="command"&gt;
-  Ajouter au panier
-&lt;/div&gt;</code></pre><a href="a.html">Essayer la variante A <span aria-hidden="true">↗</span></a></article><article class="variant"><p class="number">VARIANTE B</p><h3>Un rôle ajouté</h3><p>Le même div, avec <code>role="button"</code>. Aucun comportement clavier ajouté.</p><pre><code>&lt;div id="command" role="button"&gt;
-  Ajouter au panier
-&lt;/div&gt;</code></pre><a href="b.html">Essayer la variante B <span aria-hidden="true">↗</span></a></article><article class="variant"><p class="number">VARIANTE C</p><h3>Un bouton natif</h3><p>Un élément HTML prévu pour une commande, avec <code>type="button"</code>.</p><pre><code>&lt;button id="command" type="button"&gt;
-  Ajouter au panier
-&lt;/button&gt;</code></pre><a href="c.html">Essayer la variante C <span aria-hidden="true">↗</span></a></article></div>
-      <p class="fine">Extraits simplifiés : seule la classe CSS commune est omise. Le <a href="experiment.js">script partagé</a> écoute <code>click</code> et incrémente le compteur. Il ne gère ni <code>keydown</code>, ni <code>keyup</code>, ni le focus.</p>
-    </section>
-    <section class="section wrap" id="method" aria-labelledby="method-title"><div class="section-head"><div><p class="eyebrow">02 / À vous de vérifier</p><h2 id="method-title">Partez du même<br>point de départ.</h2></div><p>Pour chaque essai, ouvrez la page isolée dans un nouvel onglet et placez le focus dans le document depuis la barre d’adresse. N’utilisez pas la souris pour atteindre la commande lors du test clavier.</p></div><ol class="steps"><li><strong>Suivre le focus</strong>Appuyez sur <kbd>Tab</kbd> pour atteindre « Voir le produit », puis continuez. La commande entre-t-elle dans le parcours ?</li><li><strong>Revenir en arrière</strong>Depuis « Vider le panier », pressez <kbd>Maj</kbd> + <kbd>Tab</kbd>. Notez l’élément qui reçoit le focus.</li><li><strong>Activer</strong>Si la commande est atteinte naturellement, essayez <kbd>Entrée</kbd>, puis <kbd>Espace</kbd>. Vérifiez chaque incrément.</li><li><strong>Séparer les essais</strong>Repartez de zéro pour le clic, le clavier, le lecteur d’écran et l’agent. Conservez les échecs et les limites.</li></ol><p class="fine">Si votre navigateur ou votre système limite la navigation clavier, consignez ce réglage et activez sa navigation complète avant de comparer. Un essai au lecteur d’écran utilise un autre mode de navigation et demande un protocole distinct.</p></section>
-    <section class="section wrap" id="results" aria-labelledby="results-title"><div class="section-head"><div><p class="eyebrow">03 / Les observations</p><h2 id="results-title">Mesurer.<br>Puis interpréter.</h2></div><p>Le tableau reprend uniquement les observations archivées. Le comportement attendu d’après les standards est présenté séparément dans la documentation. Aucun résultat de lecteur d’écran ou d’agent n’est déduit d’un test automatisé.</p></div>
-      <div class="results-panel">
-<!-- OBSERVATIONS -->
-<div class="evidence-links"><a href="observations.json">Observations brutes JSON</a><a href="https://github.com/edikkaweb/html-aria-agent-demo/blob/main/TESTING.md">Reproduire les essais</a><a href="verify.mjs">Lire le script de vérification</a></div>
-<noscript><p>JavaScript désactivé : l’historique interactif est indisponible. Le tableau et les métadonnées ci-dessus sont le relevé statique généré depuis l’archive.</p></noscript>
-<p class="fine">La génération de cette présentation n’est pas une nouvelle mesure du comportement des variantes. <a href="presentation-manifest.json">Empreintes de la présentation et de l’archive utilisée</a>.</p>
-</div>
-      <div class="limits"><div><span class="status">Périmètre de l’outil</span><h3>Une représentation,<br>pas une voix.</h3><p><code>locator.ariaSnapshot()</code> produit une représentation des rôles, noms et états selon Playwright. Ce relevé ne constitue ni une capture complète de l’arbre d’accessibilité natif, ni une transcription d’un lecteur d’écran. Ces relevés du 1er octobre ne testaient pas Playwright MCP. Ses appels sont étudiés séparément dans le <a href="preuves/2026-10-08/index.html">dossier du 8 octobre</a>.</p><p>Dans les configurations archivées du 1er octobre 2026, B et C produisent le même instantané ciblé sur <code>#command</code>. Cela ne signifie pas que les pages ont les mêmes comportements, ni que tous les agents les interprètent de la même façon.</p></div><div><span class="status">Non testé</span><h3>Lecteurs d’écran<br>et agents IA.</h3><p>VoiceOver / Safari, NVDA / Firefox et les essais avec un agent indépendant restent <strong>Non testé</strong>. Des protocoles sont prêts dans la documentation. Un script Playwright déterministe n’est pas un agent IA.</p></div></div>
-    </section>
-    <section class="closing"><div class="wrap"><p class="eyebrow" style="color:#bbc9c8">Une question reste ouverte</p><h2>Réussir une action<br>suffit-il à la rendre accessible ?</h2><p>Un agent peut-il réussir là où la tabulation échoue ? Cette démo fournit un terrain d’essai. Sans essai indépendant d’agent, elle ne fournit pas de réponse à cette question.</p><p>Elle ne mesure ni la conformité complète d’un site, ni son classement SEO, ni ses chances d’être cité par une IA.</p><div class="evidence-links"><a href="https://github.com/edikkaweb/html-aria-agent-demo">Code sur GitHub</a><a href="https://github.com/edikkaweb/html-aria-agent-demo/blob/main/README.md">Documentation du projet</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">Référence W3C : le bouton</a><a href="https://playwright.dev/docs/aria-snapshots">Documentation Playwright</a></div></div></section>
-    <div class="wrap instrument-context"><p>Complément pratique du <a href="https://www.edikka.com/bibliotheque#instrument-professional-website-accessibility-foundation">Socle accessibilité d’un site professionnel</a>, dans la bibliothèque Edikka. La version de cet instrument est distincte de celle de la démo ; son catalogue sous CC BY 4.0 ne change pas la licence MIT de ce code.</p></div>
-  </main>
-  <footer class="footer"><div class="wrap">Une démonstration de <a href="https://www.edikka.com/agence/bertrand-morel">Bertrand Morel</a> — <a href="https://www.edikka.com/">Edikka</a> · Code original sous <a href="LICENSE">licence MIT</a>.</div></footer>
-</body>
-</html>
+</svg></a>
+  <nav aria-label="Dossier"><a href="#activation">Essais</a>
+  <a href="#results">Relevés</a>
+  <a href="index-en.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="lead">
+    <div><p class="label">HTML &amp; ARIA · Dossier de preuves</p>
+      <h1 id="title">Trois clics réussis. Un seul arrêt avec Tab.</h1>
+      <p>Sur trois pages, le même bouton d’ajout répond au clic. Seule la version HTML native, sans modification de l’ordre de tabulation, est atteinte avec Tab.</p>
+      <a class="cta" href="https://www.edikka.com/bibliotheque/boutons-html-aria#experiment">Tester mon clavier sur Edikka</a>
+    </div>
+    <div class="figure">
+      <p class="label">8 octobre 2026 · Chrome 155</p>
+      <table><caption>Accès à « Ajouter au panier »</caption>
+        <thead><tr><th scope="col">Commande</th><th scope="col">Clic</th><th scope="col">Tab</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">A · div</th><td>Oui</td><td>Non</td></tr>
+        <tr><th scope="row">B · div + ARIA</th><td>Oui</td><td>Non</td></tr>
+        <tr><th scope="row">C · button</th><td>Oui</td><td>Oui</td></tr>
+        </tbody>
+      </table>
+      <a href="https://www.edikka.com/bibliotheque/boutons-html-aria#evidence">Interpréter les scores Lighthouse</a>
+    </div>
+  </div>
+  <section id="activation">
+    <p class="label">01 / Contre-épreuve · 08.10.2026</p>
+    <h2>Entrée peut activer le mauvais bouton.</h2>
+    <p>Sur la variante C, ajoutons <code>tabindex="-1"</code>. Playwright peut toujours viser le bouton et lui envoyer Entrée. Depuis le haut de page, le premier Tab atteint « Voir le produit ». Le deuxième saute le bouton d’ajout et atteint « Vider le panier ».</p>
+    <table class="trials"><caption>Nombre final d’articles · panier vide au départ de chaque essai</caption>
+      <thead><tr><th scope="col">Variante</th><th scope="col">Clic ciblé</th><th scope="col">Entrée ciblée</th><th scope="col">Deux Tab puis Entrée</th></tr></thead>
+      <tbody>
+<!-- ACTIVATION -->
+      </tbody>
+    </table>
+    <p>Les deux zéros de la dernière colonne correspondent au bouton « Vider le panier ». Aucun article n’a été supprimé. Neuf essais distincts, un par cellule, dans Chrome 155.</p>
+    <div class="links"><a href="https://www.edikka.com/bibliotheque/boutons-html-aria#basket">Rejouer le défi sur Edikka</a>
+    <a href="preuves/2026-10-08/controle-v21/index.html#activation">Vérifier le focus avant Entrée</a>
+    <a href="preuves/2026-10-08/controle-v21/results/measurements.json">Mesures brutes (JSON)</a></div>
+    <h3 id="replay">17 décembre 2026 · Neuf essais par navigateur</h3>
+    <p>Les neuf résultats d’octobre se retrouvent dans Chromium 153, Firefox 155 et WebKit 26.6 sur macOS. WebKit utilise Option + Tab. La comparaison porte sur le nombre d’articles et les deux arrêts des parcours avec Tab. Lighthouse et MCP n’ont pas été relancés.</p>
+    <div class="links"><a href="replay-2026-12-17.json">Consulter les 27 observations (JSON)</a>
+    <a href="https://github.com/edikkaweb/html-aria-agent-demo/blob/main/replay-focus.mjs">Script de reproduction · Playwright 1.63.0</a></div>
+  </section>
+  <section id="complement-20261008">
+    <p class="label">02 / Limites des outils</p>
+    <h2 id="complement-title">Ce que le score ne mesure pas</h2>
+    <p>Après la seule correction du contraste de la couverture du carnet, Lighthouse 13.5.0 donne 100/100 en accessibilité aux trois pages. Le contrôle manuel du parcours avec Tab ne change pas la note. Les clics Playwright MCP ont été ciblés par un script. Aucun agent autonome n’a choisi la commande.</p>
+    <p>L’instantané ARIA ciblé décrit B et C de la même façon. Il ne restitue ni le parcours clavier ni les annonces d’un lecteur d’écran.</p>
+    <div class="links"><a href="preuves/2026-10-08/index.html">Dossier du 8 octobre et rapports Lighthouse</a>
+    <a href="preuves/2026-10-08/controle-v21/index.html#representations">Comparer les représentations</a></div>
+  </section>
+  <section id="variants">
+    <p class="label">03 / Reproduction</p>
+    <h2 id="variants-title">Les trois pages témoins</h2>
+    <p>Les défauts de A et B sont volontaires. Ces pages en français sont les originaux de l’expérience. Le bouton de remise à zéro suit la commande testée.</p>
+    <div class="variants">
+      <a href="a.html" hreflang="fr">A · Élément générique<code>&lt;div&gt;</code></a>
+      <a href="b.html" hreflang="fr">B · Rôle seul<code>&lt;div role="button"&gt;</code></a>
+      <a href="c.html" hreflang="fr">C · Bouton natif<code>&lt;button type="button"&gt;</code></a>
+    </div>
+    <div id="method">
+      <h3 id="method-title">Reproduire le parcours</h3>
+      <p>Ouvrez chaque page séparément. Sans cliquer, appuyez deux fois sur Tab. Notez le cadre avant de presser Entrée. Refaites le test depuis le début avec Espace. Vérifiez que le navigateur inclut les boutons dans la navigation clavier.</p>
+      <a href="experiment.js">Lire le script commun</a>
+    </div>
+  </section>
+  <section id="results">
+    <p class="label">04 / Historique · 01.10.2026</p>
+    <h2 id="results-title">Quel résultat était attendu ?</h2>
+    <p>Le 1ᵉʳ octobre, les 51 contrôles de publication ont réussi dans chacun des deux navigateurs. Les 33 contrôles de comportement incluent les défauts prévus. Les 18 autres portent sur la livraison et l’intégrité.</p>
+    <!-- OBSERVATIONS -->
+    <div class="links evidence-links"><a href="observations.json">Observations brutes (JSON)</a>
+      <a href="https://github.com/edikkaweb/html-aria-agent-demo/blob/main/TESTING.md">Protocole</a>
+      <a href="https://github.com/edikkaweb/html-aria-agent-demo/blob/main/README.md">Sources et instructions</a>
+      <a href="presentation-manifest.json">Empreintes SHA-256</a></div>
+    <p id="history-help" class="fine">Le dernier relevé reste lisible sans script. Toutes les exécutions figurent dans le fichier JSON.</p>
+  </section>
+</main>
+<footer><div class="wrap bar"><span>Bertrand Morel · Edikka</span>
+<a href="https://www.edikka.com/bibliotheque#instrument-professional-website-accessibility-foundation">Grille d’accessibilité</a><a href="https://github.com/edikkaweb/html-aria-agent-demo/blob/main/LICENSE">Licence MIT</a></div></footer>
+</body></html>

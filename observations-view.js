@@ -31,12 +31,40 @@ export function cells(run, variant) {
   const click = Array.isArray(entry.clickCounts) && entry.clickCounts.length ? entry.clickCounts.join(' → ') + (entry.clickCounts.length<4 ? ' (relevé partiel)' : '') : 'Non testé';
   return [variant.toUpperCase(), click, tab, `${activation('Enter','enterDelta','Entrée')} ; ${activation('Space','spaceDelta','Espace')}`, entry.commandSnapshot || 'Non testé — instantané absent'];
 }
-export const rowsHTML = run => ['a','b','c'].map(v => {
-  const [label,...values] = cells(run,v);
-  return `<tr><th scope="row">${label}</th>${values.map((value,i)=>`<td>${i===3?'<code>':''}${escapeHTML(value)}${i===3?'</code>':''}</td>`).join('')}</tr>`;
+// Only presentation labels are translated. Preserve the strings exposed by
+// the French test pages in the last column, including their language.
+export const labelEN = run => [run.date, run.browser, run.browserVersion,
+  run.environment==='publication'?'published':run.environment==='serveur local sous un chemin de projet'?'local':run.environment,
+  run.fatal?'Interrupted':run.passed===true?'Checks passed':run.passed===false?'Failed':'Unknown'].filter(Boolean).join(' · ');
+export function metaEN(run) {
+  if (!run) return 'No archived run.';
+  const checks=run.checks || [];
+  return labelEN(run)+'. Playwright '+(run.playwright || 'unknown')+' · '+(run.channel || 'unknown')+' · Node '+(run.node || 'unknown')+' · '+(run.platform || 'unknown')+'. '+checks.filter(c=>c.passed===true).length+'/'+checks.length+' checks passed. Revision '+(run.sourceRevision || 'unknown')+'.';
+}
+export function cellsEN(run,v) {
+  const item=run?.variants?.find(entry=>entry.variant?.toLowerCase()===v);
+  if (!item) return [v.toUpperCase(),...Array(4).fill('Not tested')];
+  const k=item.keyboard || {}, steps=k.forward || [];
+  const found=steps.some(step=>step.id==='command');
+  const tab=found?'Reached':steps.some(step=>step.id==='reset')?'Skipped':'Incomplete';
+  const activation=key=>Number.isFinite(k[key])?(k[key]>=0?'+':'')+k[key]:found?'Not tested':tab==='Skipped'?'Not tested (skipped)':'Not tested';
+  return [v.toUpperCase(),item.clickCounts?.length?item.clickCounts.join(' · '):'Not tested',tab,
+    'Enter '+activation('enterDelta')+' / Space '+activation('spaceDelta'),item.commandSnapshot || 'No snapshot'];
+}
+export const rowsHTML = (run,en=false) => ['a','b','c'].map(v => {
+  const [label,...values] = (en?cellsEN:cells)(run,v);
+  return `<tr><th scope="row">${label}</th>${values.map((value,i)=>`<td>${i===3?'<code lang="fr">':''}${escapeHTML(value)}${i===3?'</code>':''}</td>`).join('')}</tr>`;
 }).join('\n');
-export function staticHTML(data) {
+export function staticHTML(data,en=false) {
   const latest = orderedRuns(data)[0];
+  if (en) return `<label for="run">Select an archived run</label><br>
+<select id="run" aria-describedby="selection-rule history-status" disabled><option value="${latest?.index ?? ''}">${escapeHTML(latest ? labelEN(latest.run) : 'No archived runs')}</option></select>
+<p id="selection-rule" class="fine">The latest run by UTC date is shown even if it failed. The last entry wins ties.</p>
+<p id="history-status" class="fine" role="status">The latest run is available below. Loading the remaining runs requires scripts.</p>
+<p id="run-meta" class="fine">${escapeHTML(metaEN(latest?.run))}</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Horizontally scrollable observations"><table><caption>Playwright observations · original French snapshot of #command</caption><thead><tr><th scope="col">Variant</th><th scope="col">Click</th><th scope="col">Tab</th><th scope="col">Enter / Space</th><th scope="col">Targeted ARIA snapshot</th></tr></thead><tbody id="observed">
+${rowsHTML(latest?.run,true)}
+</tbody></table></div>`;
   return `<label for="run">Exécution archivée à consulter</label><br>
 <select id="run" aria-describedby="selection-rule history-status" disabled><option value="${latest?.index ?? ''}">${escapeHTML(latest ? runLabel(latest.run) : 'Aucune exécution archivée')}</option></select>
 <p id="selection-rule" class="fine">Par défaut : l’exécution la plus récente par date UTC, y compris en échec. À date égale, la dernière entrée du fichier est retenue.</p>
